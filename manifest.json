@@ -1,0 +1,96 @@
+{
+  "manifest_version": 1,
+  "id": "opencv-inpaint",
+  "version": "26.12.1",
+  "display_name": "OpenCV inpaint (fast removal)",
+  "summary": "Takes burned-in subtitles, a logo, a watermark or a small thing out of the video: select it on a video layer (keys move the selection, or a mask shapes it) and the hole is filled in from its edge by OpenCV's inpainting, in milliseconds a frame. Can take only the light or dark letters of a caption, leaving the picture between them. Best for thin things; a wide area comes out smudged, where LaMa or ProPainter rebuild it.",
+  "author": "Subtitld",
+  "homepage": "https://github.com/Subtitld/addon-opencv-inpaint",
+  "license": "GPL-3.0-or-later",
+  "executable": "bin/opencv-inpaint-addon",
+  "protocol": 1,
+  "startup_timeout_sec": 30,
+  "min_subtitld": "27.01",
+  "platforms": [
+    "linux",
+    "macos",
+    "windows",
+    "haiku"
+  ],
+  "haiku_packages": [
+    "python3.14",
+    "numpy_python3.14"
+  ],
+  "tasks": [
+    "video.patch"
+  ],
+  "effects": [
+    {
+      "id": "remove",
+      "name": "Remove, fast",
+      "needs_region": true,
+      "selection": true,
+      "settings": [
+        {
+          "key": "what",
+          "label": "Take out",
+          "type": "select",
+          "default": "all",
+          "options": [
+            {
+              "value": "all",
+              "label": "All of the selection"
+            },
+            {
+              "value": "light",
+              "label": "Light letters in it"
+            },
+            {
+              "value": "dark",
+              "label": "Dark letters in it"
+            }
+          ],
+          "help": "Light or dark letters: only the text in the selection and its outline, for burned-in subtitles; the picture between the letters stays."
+        },
+        {
+          "key": "grow",
+          "label": "Grow by",
+          "type": "int",
+          "default": 2,
+          "min": 0,
+          "max": 40,
+          "unit": "px",
+          "help": "Pixels taken around what is taken out: an outline, a shadow, a soft edge."
+        },
+        {
+          "key": "method",
+          "label": "Method",
+          "type": "select",
+          "default": "telea",
+          "options": [
+            {
+              "value": "telea",
+              "label": "Telea"
+            },
+            {
+              "value": "ns",
+              "label": "Navier-Stokes"
+            }
+          ],
+          "help": "Two ways of carrying the colours at the hole's edge into it; Telea is a little sharper."
+        },
+        {
+          "key": "radius",
+          "label": "Looks around",
+          "type": "int",
+          "default": 5,
+          "min": 1,
+          "max": 30,
+          "unit": "px",
+          "help": "How far around each point of the hole it takes colours from."
+        }
+      ]
+    }
+  ],
+  "compute": "cpu"
+}

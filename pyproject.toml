@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "subtitld-addon-opencv-inpaint"
+version = "26.12.1"
+description = "Subtitld add-on: take burned-in text, a logo or a small thing out of the video, filled in from around it by OpenCV, fast"
+readme = "README.md"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "Subtitld" }]
+requires-python = ">=3.10"
+
+# OpenCV fills the holes (cv2.inpaint, its photo module); numpy is what its
+# Python binding hands frames over in. The release builds freeze an
+# OpenCV built with only the modules used (tools/build_opencv.sh).
+dependencies = [
+    "numpy>=1.26,<3",
+    "opencv-python-headless>=4.8",
+]
+
+[project.optional-dependencies]
+build = ["pyinstaller>=6.10"]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+opencv-inpaint-addon = "opencv_inpaint_addon.__main__:main"
+
+[tool.setuptools]
+packages = ["opencv_inpaint_addon"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
