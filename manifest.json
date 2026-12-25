@@ -1,7 +1,7 @@
 {
   "manifest_version": 1,
   "id": "opencv-inpaint",
-  "version": "26.12.1",
+  "version": "26.12.2",
   "display_name": "OpenCV inpaint (fast removal)",
   "summary": "Takes burned-in subtitles, a logo, a watermark or a small thing out of the video: select it on a video layer (keys move the selection, or a mask shapes it) and the hole is filled in from its edge by OpenCV's inpainting, in milliseconds a frame. Can take only the light or dark letters of a caption, leaving the picture between them. Best for thin things; a wide area comes out smudged, where LaMa or ProPainter rebuild it.",
   "author": "Subtitld",

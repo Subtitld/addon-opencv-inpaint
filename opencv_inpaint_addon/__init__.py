@@ -8,6 +8,6 @@ The package exists so the entry point can run both from source
 (`bin/opencv-inpaint-addon`).
 """
 
-__version__ = '26.12.1'
+__version__ = '26.12.2'
 ADDON_ID = 'opencv-inpaint'
 PROTOCOL_VERSION = 1
